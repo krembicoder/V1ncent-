@@ -461,8 +461,8 @@ function onChat(user,text,live,login,fl){
  const kw=$('keyword').value.trim().toLowerCase(),md=$('mode').value,any=md==='any',mn=text.match(/-?\d+/),hit=any||(md==='guess'?!!mn:(kw&&text.toLowerCase().includes(kw)));fl.g=mn?+mn[0]:null;fl.login=login;
  if(!live){if(hit)addPerson(user,any,fl);return saveSoon()}
  const ex=[...BOTS,$('channel').value.trim().replace(/^#/,'').toLowerCase(),...$('exclude').value.toLowerCase().split(/[\s,;]+/).map(s=>s.replace(/^@/,''))].filter(Boolean);
- if(tick&&hit&&!ex.includes(login)&&isBlk(login,fl.uid,user)){ST.blkHits++;return saveSoon()}
- if(tick&&!ex.includes(login)&&!($('onlySub').checked&&!fl.sub)&&!($('noMod').checked&&fl.mod)&&clean(login,user,text)){
+ if(hit&&!ex.includes(login)&&isBlk(login,fl.uid,user)){ST.blkHits++;return saveSoon()}
+ if(!ex.includes(login)&&!($('onlySub').checked&&!fl.sub)&&!($('noMod').checked&&fl.mod)&&clean(login,user,text)){
   cnt[login]=(cnt[login]||0)+1;if(hit)said[login]=1;
   if(said[login]&&cnt[login]>=(+$('minMsg').value||1)){if(tw&&($('onlyFol').checked||+$('minAge').value>0))gate(fl,login).then(ok=>ok&&addPerson(user,true,fl));else addPerson(user,true,fl)}}
  saveSoon();
